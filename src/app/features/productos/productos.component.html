@@ -27,18 +27,18 @@
           <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
-          <input [(ngModel)]="filtro" type="text" placeholder="Nombre, categoría..."
+          <input aria-label="Buscar productos por nombre o categoría" [(ngModel)]="filtro" type="text" placeholder="Nombre, categoría..."
             class="pl-8 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-green-500 w-44"
             [ngModelOptions]="{standalone: true}">
         </div>
-        <select [(ngModel)]="filtroPais" [ngModelOptions]="{standalone: true}"
+        <select aria-label="Filtrar por país de origen" [(ngModel)]="filtroPais" [ngModelOptions]="{standalone: true}"
           class="px-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-green-500">
           <option value="">Todos los países</option>
           @for (pais of paisesList; track pais) {
             <option [value]="pais">{{ pais }}</option>
           }
         </select>
-        <select [(ngModel)]="filtroBodegaId" [ngModelOptions]="{standalone: true}"
+        <select aria-label="Filtrar por bodega" [(ngModel)]="filtroBodegaId" [ngModelOptions]="{standalone: true}"
           class="px-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-green-500">
           <option [value]="null">Todas las bodegas</option>
           @for (b of bodegas; track b.idBodega) {
@@ -99,7 +99,7 @@
             <th class="px-4 py-3.5 text-right text-xs font-semibold text-gray-400 uppercase tracking-widest">Stock</th>
             <th class="px-4 py-3.5 text-right text-xs font-semibold text-gray-400 uppercase tracking-widest">Precio</th>
             <th class="px-4 py-3.5 text-center text-xs font-semibold text-gray-400 uppercase tracking-widest">Estado</th>
-            <th class="px-4 py-3.5"></th>
+            <th class="px-4 py-3.5"><span class="sr-only">Acciones</span></th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-50">
@@ -217,7 +217,7 @@
               <th class="px-4 py-3.5 text-left text-xs font-semibold text-gray-400 uppercase tracking-widest">Nombre</th>
               <th class="px-4 py-3.5 text-left text-xs font-semibold text-gray-400 uppercase tracking-widest">Descripción</th>
               <th class="px-4 py-3.5 text-right text-xs font-semibold text-gray-400 uppercase tracking-widest">Productos</th>
-              <th class="px-4 py-3.5"></th>
+              <th class="px-4 py-3.5"><span class="sr-only">Acciones</span></th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-50">
@@ -263,8 +263,8 @@
 
 <!-- ===== MODAL CREAR/EDITAR ===== -->
 @if (showModal) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-    style="background: rgba(0,0,0,0.45); backdrop-filter: blur(2px);">
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sl-fondo-modal"
+   >
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
 
       <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
@@ -283,7 +283,7 @@
 
         <!-- Imagen del producto -->
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-2">Imagen <span class="font-normal text-gray-400">(opcional)</span></label>
+          <label for="productos-file" class="block text-xs font-semibold text-gray-600 mb-2">Imagen <span class="font-normal text-gray-400">(opcional)</span></label>
           <div class="flex items-center gap-3">
             <div class="w-16 h-16 rounded-xl border border-gray-200 overflow-hidden bg-gray-50 flex items-center justify-center shrink-0">
               @if (imagenPreview) {
@@ -296,7 +296,7 @@
               }
             </div>
             <div class="flex-1">
-              <input type="file" accept="image/*" (change)="onImagenSeleccionada($event)"
+              <input id="productos-file" type="file" accept="image/*" (change)="onImagenSeleccionada($event)"
                 class="w-full text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100 cursor-pointer">
               <p class="text-xs text-gray-400 mt-1">PNG, JPG o WebP · Máx. 5 MB</p>
             </div>
@@ -304,8 +304,8 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Nombre *</label>
-          <input formControlName="nombre"
+          <label for="productos-nombre" class="block text-xs font-semibold text-gray-600 mb-1">Nombre *</label>
+          <input id="productos-nombre" formControlName="nombre"
             class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50"
             placeholder="Nombre completo del producto">
           @if (form.get('nombre')?.invalid && form.get('nombre')?.touched) {
@@ -314,28 +314,28 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Descripción</label>
-          <textarea formControlName="descripcion" rows="2"
+          <label for="productos-descripcion" class="block text-xs font-semibold text-gray-600 mb-1">Descripción</label>
+          <textarea id="productos-descripcion" formControlName="descripcion" rows="2"
             class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50 resize-none"
             placeholder="Descripción del producto"></textarea>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1">Precio *</label>
-            <input formControlName="precio" type="number" min="1"
+            <label for="productos-precio" class="block text-xs font-semibold text-gray-600 mb-1">Precio *</label>
+            <input id="productos-precio" formControlName="precio" type="number" min="1"
               class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50">
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-600 mb-1">Stock *</label>
-            <input formControlName="stock" type="number" min="0"
+            <label for="productos-stock" class="block text-xs font-semibold text-gray-600 mb-1">Stock *</label>
+            <input id="productos-stock" formControlName="stock" type="number" min="0"
               class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg font-mono focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Categoría *</label>
-          <select formControlName="categoriaId"
+          <label for="productos-categoriaId" class="block text-xs font-semibold text-gray-600 mb-1">Categoría *</label>
+          <select id="productos-categoriaId" formControlName="categoriaId"
             class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50">
             <option value="">Seleccionar categoría...</option>
             @for (c of categorias; track c.id) {
@@ -348,8 +348,8 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">País de origen</label>
-          <select formControlName="pais"
+          <label for="productos-pais" class="block text-xs font-semibold text-gray-600 mb-1">País de origen</label>
+          <select id="productos-pais" formControlName="pais"
             class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50">
             <option value="Chile">Chile</option>
             <option value="Colombia">Colombia</option>
@@ -368,8 +368,8 @@
           <p class="text-xs font-semibold text-gray-600">Ubicación en bodega <span class="font-normal text-gray-400">(opcional)</span></p>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-xs text-gray-500 mb-1">Bodega</label>
-              <select formControlName="idBodega" (change)="onBodegaChange()"
+              <label for="productos-idBodega" class="block text-xs text-gray-500 mb-1">Bodega</label>
+              <select id="productos-idBodega" formControlName="idBodega" (change)="onBodegaChange()"
                 class="w-full px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-white">
                 <option [value]="null">—</option>
                 @for (b of bodegas; track b.idBodega) {
@@ -378,8 +378,8 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs text-gray-500 mb-1">Pasillo</label>
-              <select formControlName="idPasillo" (change)="onPasilloChange()"
+              <label for="productos-idPasillo" class="block text-xs text-gray-500 mb-1">Pasillo</label>
+              <select id="productos-idPasillo" formControlName="idPasillo" (change)="onPasilloChange()"
                 [disabled]="pasillosFiltrados.length === 0"
                 class="w-full px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-white disabled:opacity-50">
                 <option [value]="null">—</option>
@@ -389,8 +389,8 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs text-gray-500 mb-1">Estante</label>
-              <select formControlName="idEstante"
+              <label for="productos-idEstante" class="block text-xs text-gray-500 mb-1">Estante</label>
+              <select id="productos-idEstante" formControlName="idEstante"
                 [disabled]="estantesFiltrados.length === 0"
                 class="w-full px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-white disabled:opacity-50">
                 <option [value]="null">—</option>
@@ -419,8 +419,8 @@
 
 <!-- ===== MODAL IMAGEN ===== -->
 @if (showImagenModal) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-    style="background: rgba(0,0,0,0.45); backdrop-filter: blur(2px);">
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sl-fondo-modal"
+   >
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
 
       <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
@@ -456,8 +456,8 @@
 
         <!-- Input archivo -->
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-2">Seleccionar imagen</label>
-          <input type="file" accept="image/*" (change)="onImagenSeleccionada($event)"
+          <label for="productos-file-2" class="block text-xs font-semibold text-gray-600 mb-2">Seleccionar imagen</label>
+          <input id="productos-file-2" type="file" accept="image/*" (change)="onImagenSeleccionada($event)"
             class="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100 cursor-pointer">
           <p class="text-xs text-gray-400 mt-1">PNG, JPG o WebP · Máx. 5 MB</p>
         </div>
@@ -487,8 +487,8 @@
 
 <!-- ===== MODAL CATEGORÍA ===== -->
 @if (showCategoriaModal) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-    style="background: rgba(0,0,0,0.45); backdrop-filter: blur(2px);">
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sl-fondo-modal"
+   >
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
 
       <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
@@ -505,8 +505,8 @@
 
       <form [formGroup]="categoriaForm" (ngSubmit)="onSubmitCategoria()" class="px-6 py-5 space-y-3">
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Nombre *</label>
-          <input formControlName="nombre"
+          <label for="productos-nombre-2" class="block text-xs font-semibold text-gray-600 mb-1">Nombre *</label>
+          <input id="productos-nombre-2" formControlName="nombre"
             class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50"
             placeholder="Ej: Electrónica">
           @if (categoriaForm.get('nombre')?.invalid && categoriaForm.get('nombre')?.touched) {
@@ -514,8 +514,8 @@
           }
         </div>
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Descripción</label>
-          <textarea formControlName="descripcion" rows="3"
+          <label for="productos-descripcion-2" class="block text-xs font-semibold text-gray-600 mb-1">Descripción</label>
+          <textarea id="productos-descripcion-2" formControlName="descripcion" rows="3"
             class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50 resize-none"
             placeholder="Descripción opcional de la categoría"></textarea>
         </div>
@@ -536,8 +536,8 @@
 
 <!-- ===== MODAL HISTORIAL DE AUDITORÍA ===== -->
 @if (showHistorialModal) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4"
-    style="background: rgba(0,0,0,0.45); backdrop-filter: blur(2px);">
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sl-fondo-modal"
+   >
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden">
 
       <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">

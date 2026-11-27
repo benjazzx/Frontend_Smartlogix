@@ -8,6 +8,16 @@ import { CognitoAuthService } from '../auth/cognito-auth.service';
 
 const COGNITO_ONLY_PREFIXES = ['/api/ordenes', '/api/productos'];
 
+/** Mensaje que envía la API (texto, "mensaje", "error" o errores de validación), si es apto para mostrar. */
+function mensajeDeLaApi(error: HttpErrorResponse): string | undefined {
+  const cuerpo = error.error;
+  if (typeof cuerpo === 'string') {
+    return cuerpo && cuerpo.length < 300 && !cuerpo.startsWith('<') ? cuerpo : undefined;
+  }
+  if (cuerpo?.errores) return Object.values(cuerpo.errores as Record<string, string>).join('. ');
+  return cuerpo?.mensaje ?? cuerpo?.message ?? cuerpo?.error;
+}
+
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router       = inject(Router);
   const authService  = inject(AuthService);
@@ -71,15 +81,21 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
 
         case 422:
         case 400:
-          toast.error(
-            'Datos inválidos',
-            error.error?.mensaje ?? error.error?.message ?? 'Revisa los campos e intenta de nuevo.',
-          );
+          toast.error('Datos inválidos', mensajeDeLaApi(error) ?? 'Revisa los campos e intenta de nuevo.');
+          break;
+
+        case 409:
+          if (isWrite) toast.error('No se pudo completar', mensajeDeLaApi(error) ?? 'El dato ya existe o está en uso.');
+          break;
+
+        case 503:
+          if (isWrite) {
+            toast.error('Servicio no disponible', mensajeDeLaApi(error) ?? 'No se pudo guardar. Intenta de nuevo más tarde.');
+          }
           break;
 
         case 500:
         case 502:
-        case 503:
           if (isWrite) {
             toast.error('Error del servidor', 'No se pudo guardar. Intenta de nuevo más tarde.');
           }

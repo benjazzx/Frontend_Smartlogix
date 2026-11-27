@@ -39,7 +39,7 @@
             <th class="px-4 py-3.5 text-left text-xs font-semibold text-gray-400 uppercase tracking-widest">Correo</th>
             <th class="px-4 py-3.5 text-left text-xs font-semibold text-gray-400 uppercase tracking-widest">Rol</th>
             <th class="px-4 py-3.5 text-center text-xs font-semibold text-gray-400 uppercase tracking-widest">Estado</th>
-            <th class="px-4 py-3.5"></th>
+            <th class="px-4 py-3.5"><span class="sr-only">Acciones</span></th>
           </tr>
         </thead>
         <tbody class="divide-y divide-gray-50">
@@ -100,7 +100,7 @@
 
 <!-- Modal Asignar Rol -->
 @if (showModal && editando) {
-  <div class="fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(0,0,0,0.45);backdrop-filter:blur(2px)">
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 sl-fondo-modal">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
       <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
         <div>
@@ -113,8 +113,8 @@
       </div>
       <form [formGroup]="form" (ngSubmit)="onSubmit()" class="px-6 py-5 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-gray-600 mb-1">Rol *</label>
-          <select formControlName="rolNombre" class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50">
+          <label for="usuarios-rolNombre" class="block text-xs font-semibold text-gray-600 mb-1">Rol *</label>
+          <select id="usuarios-rolNombre" formControlName="rolNombre" class="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 bg-gray-50">
             <option value="">Seleccionar...</option>
             @for (r of roles; track r.id) {
               <option [value]="r.nombre" class="capitalize">{{ r.nombre }}</option>

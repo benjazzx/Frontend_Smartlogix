@@ -10,6 +10,7 @@ import { UsuarioSesion } from './shared/models/models';
 import { combineLatest, Subscription } from 'rxjs';
 import { ToastComponent } from './shared/components/toast/toast.component';
 import { ConfirmModalComponent } from './shared/components/confirm-modal/confirm-modal.component';
+import { AyudaComponent } from './shared/components/ayuda/ayuda.component';
 
 interface NavItem {
   label: string;
@@ -28,15 +29,15 @@ interface Notificacion {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule, ToastComponent, ConfirmModalComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule, ToastComponent, ConfirmModalComponent, AyudaComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css',
 })
 export class AppComponent implements OnInit, OnDestroy {
   title = 'SmartLogix';
   showNotifPanel  = false;
   showThemePicker = false;
   sidebarOpen     = false;
+  showAyuda       = false;
   notificacionesList: Notificacion[] = [];
   private notifSub!: Subscription;
 
@@ -157,6 +158,48 @@ export class AppComponent implements OnInit, OnDestroy {
   selectTheme(theme: AppTheme): void {
     this.themeService.apply(theme);
     this.showThemePicker = false;
+  }
+
+  get moduloActual(): string {
+    return typeof window === 'undefined' ? 'dashboard' : window.location.pathname.split('/')[1] || 'dashboard';
+  }
+
+  get atajos(): { teclas: string; accion: string }[] {
+    return [
+      ...this.navItems.map((item, i) => ({ teclas: `Alt + ${i + 1}`, accion: `Ir a ${item.label}` })),
+      { teclas: 'Alt + H', accion: 'Abrir o cerrar la ayuda' },
+      { teclas: 'Alt + T', accion: 'Cambiar el tema de colores' },
+      { teclas: 'Alt + N', accion: 'Ver las notificaciones' },
+      { teclas: 'Alt + Q', accion: 'Cerrar sesión' },
+      { teclas: 'Tab / Enter', accion: 'Recorrer los controles y activarlos' },
+      { teclas: 'Esc', accion: 'Cerrar paneles y ventanas' },
+    ];
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onAtajo(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.showAyuda = this.showNotifPanel = this.showThemePicker = this.sidebarOpen = false;
+      return;
+    }
+    if (!event.altKey || event.ctrlKey || event.metaKey || !this.currentUser) return;
+
+    const tecla = event.code.replace(/^(Key|Digit|Numpad)/, '');
+    const destino = /^[1-9]$/.test(tecla) ? this.navItems[Number(tecla) - 1] : undefined;
+    if (destino) {
+      this.router.navigate([destino.route]);
+    } else if (tecla === 'H') {
+      this.showAyuda = !this.showAyuda;
+    } else if (tecla === 'T') {
+      this.toggleThemePicker();
+    } else if (tecla === 'N') {
+      this.toggleNotifPanel();
+    } else if (tecla === 'Q') {
+      this.logout();
+    } else {
+      return;
+    }
+    event.preventDefault();
   }
 
   @HostListener('document:click', ['$event'])

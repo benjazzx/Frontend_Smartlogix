@@ -6,20 +6,21 @@ ARG NODE_VERSION=22-alpine
 FROM node:${NODE_VERSION} AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 # ---- build: compile the Angular app (browser + SSR server bundles) ----
 FROM node:${NODE_VERSION} AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+ARG NG_CONFIGURATION=production
+RUN npm run build -- --configuration="$NG_CONFIGURATION"
 
 # ---- prod-deps: production-only node_modules for the runtime image ----
 FROM node:${NODE_VERSION} AS prod-deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 
 # ---- runtime: minimal image that only serves the built app ----
 FROM node:${NODE_VERSION} AS runtime

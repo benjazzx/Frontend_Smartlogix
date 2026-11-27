@@ -1,5 +1,8 @@
 <app-toast />
 <app-confirm-modal />
+@if (showAyuda && currentUser) {
+  <app-ayuda [modulo]="moduloActual" [titulo]="getRouteTitle()" [atajos]="atajos" (cerrar)="showAyuda = false" />
+}
 
 @if (!currentUser) {
   <router-outlet />
@@ -8,7 +11,8 @@
 
   <!-- Backdrop móvil -->
   @if (sidebarOpen) {
-    <div class="fixed inset-0 bg-black/50 z-30 md:hidden" (click)="sidebarOpen = false"></div>
+    <button type="button" class="fixed inset-0 bg-black/50 z-30 md:hidden cursor-default"
+      aria-label="Cerrar menú" (click)="sidebarOpen = false"></button>
   }
 
   <!-- ===================== SIDEBAR ===================== -->
@@ -17,7 +21,7 @@
     [style.background]="themeService.current.gradient">
 
     <!-- Logo -->
-    <div class="px-5 py-5 border-b sl-border" style="border-color: var(--sl-border)">
+    <div class="px-5 py-5 border-b sl-border sl-borde">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0 sl-accent-bg">
           <svg class="w-5 h-5 sl-accent-fg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,7 +38,7 @@
 
     <!-- Nav Items -->
     <nav class="flex-1 px-3 py-5 space-y-0.5 overflow-y-auto">
-      <p class="text-xs font-semibold uppercase tracking-widest px-3 mb-3 sl-subtext" style="font-size:10px; letter-spacing:.1em">
+      <p class="text-xs font-semibold uppercase tracking-widest px-3 mb-3 sl-subtext sl-modulos">
         Módulos
       </p>
 
@@ -54,7 +58,7 @@
     </nav>
 
     <!-- Footer Sidebar / User -->
-    <div class="px-4 py-4" style="border-top: 1px solid var(--sl-border)">
+    <div class="px-4 py-4 sl-borde-superior">
       <div class="flex items-center gap-3 mb-3">
         <div class="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold flex-shrink-0 text-white shadow sl-avatar-bg">
           {{ userInitials }}
@@ -105,6 +109,13 @@
 
       <div class="flex items-center gap-1.5">
 
+        <!-- Ayuda contextual -->
+        <button type="button" (click)="showAyuda = true"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-gray-500 hover:bg-gray-100 transition-colors"
+          title="Ayuda de esta pantalla y atajos de teclado (Alt + H)" aria-keyshortcuts="Alt+H">
+          ? Ayuda
+        </button>
+
         <!-- Selector de tema -->
         <div class="relative">
           <button id="theme-btn" (click)="toggleThemePicker()"
@@ -138,7 +149,7 @@
                         </div>
                       }
                     </div>
-                    <span class="text-xs text-gray-500 font-medium leading-none truncate w-full text-center" style="font-size:9px">{{ theme.label }}</span>
+                    <span class="text-xs text-gray-500 font-medium leading-none truncate w-full text-center sl-texto-9">{{ theme.label }}</span>
                   </button>
                 }
               </div>

@@ -1,10 +1,12 @@
 @if (confirmService.state().visible) {
-  <div class="fixed inset-0 z-[9999] flex items-center justify-center p-4"
-    style="background: rgba(0,0,0,0.45); backdrop-filter: blur(2px);"
-    (click)="confirmService.cancelar()">
+  <div class="fixed inset-0 z-[9999] flex items-center justify-center p-4 sl-fondo-modal"
+   >
 
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden"
-      (click)="$event.stopPropagation()">
+    <button type="button" class="absolute inset-0 w-full h-full cursor-default" tabindex="-1"
+      aria-label="Cancelar y cerrar" (click)="confirmService.cancelar()"></button>
+
+    <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden"
+      role="alertdialog" aria-modal="true" aria-labelledby="confirm-titulo" aria-describedby="confirm-mensaje">
 
       <!-- Icono + Título -->
       <div class="px-6 pt-6 pb-4 flex items-start gap-4">
@@ -29,14 +31,14 @@
           }
         </div>
         <div class="flex-1 min-w-0">
-          <h3 class="text-sm font-semibold text-gray-900">{{ confirmService.state().titulo }}</h3>
-          <p class="text-xs text-gray-500 mt-1 leading-relaxed">{{ confirmService.state().mensaje }}</p>
+          <h3 id="confirm-titulo" class="text-sm font-semibold text-gray-900">{{ confirmService.state().titulo }}</h3>
+          <p id="confirm-mensaje" class="text-xs text-gray-500 mt-1 leading-relaxed">{{ confirmService.state().mensaje }}</p>
         </div>
       </div>
 
       @if (confirmService.state().inputPlaceholder !== null) {
         <div class="px-6 pb-4">
-          <input type="text" autofocus
+          <input [attr.aria-label]="confirmService.state().inputPlaceholder" type="text" autofocus
             [placeholder]="confirmService.state().inputPlaceholder ?? ''"
             [value]="confirmService.state().inputValue"
             (input)="confirmService.setInputValue($any($event.target).value)"

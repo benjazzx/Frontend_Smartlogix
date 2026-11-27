@@ -1,0 +1,37 @@
+<div class="fixed inset-0 z-[9998] flex items-center justify-center p-4 sl-fondo-modal">
+  <button type="button" class="absolute inset-0 w-full h-full cursor-default" tabindex="-1"
+    aria-label="Cerrar la ayuda" (click)="cerrar.emit()"></button>
+
+  <div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-y-auto sl-alto-85"
+    role="dialog" aria-modal="true" aria-labelledby="ayuda-titulo">
+    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+      <h2 id="ayuda-titulo" class="text-sm font-semibold text-gray-900">Ayuda: {{ titulo }}</h2>
+      <button type="button" class="text-xs font-semibold text-gray-500 hover:text-gray-800" (click)="cerrar.emit()">
+        Cerrar (Esc)
+      </button>
+    </div>
+
+    <div class="px-6 py-4">
+      <ol class="list-decimal pl-4 space-y-1 text-xs text-gray-600">
+        @for (paso of pasos; track paso) {
+          <li>{{ paso }}</li>
+        }
+      </ol>
+
+      <h3 class="text-xs font-semibold text-gray-700 uppercase tracking-wider mt-5 mb-2">Atajos de teclado</h3>
+      <table class="w-full text-xs">
+        <thead class="sr-only">
+          <tr><th scope="col">Teclas</th><th scope="col">Acción</th></tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+          @for (a of atajos; track a.teclas) {
+            <tr>
+              <td class="py-1.5 pr-3 font-mono text-gray-800 whitespace-nowrap">{{ a.teclas }}</td>
+              <td class="py-1.5 text-gray-600">{{ a.accion }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
